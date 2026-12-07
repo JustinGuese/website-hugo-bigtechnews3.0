@@ -1,0 +1,10 @@
+{{- /* Overrides the theme. These widgets print the same thing on every page of a language,
+       and rebuilding them per page (every tag, on ~900 posts) is what pushed the build
+       past the publisher's timeout. recent-post depends on the page, so it is not cached. */ -}}
+{{- range .Widgets -}}
+{{- if eq . "recent-post" -}}
+{{- partial ( print "widgets/" . ) $.Scope -}}
+{{- else -}}
+{{- partialCached ( print "widgets/" . ) $.Scope $.Scope.Lang . -}}
+{{- end -}}
+{{- end -}}

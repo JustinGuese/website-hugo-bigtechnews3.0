@@ -60,8 +60,8 @@
       <div class="col-12">
         <h3 class="text-dark font-weight-bold mb-4 pb-2">{{i18n "you_may_also_like"}}</h3>
       </div>
-      {{ $related := ( where site.RegularPages "Type" "in" site.Params.mainSections ) | intersect (where site.Pages ".Title" "!=" .Title) | union (site.RegularPages.RelatedIndices . "tags" ) }}
-      {{ range first 3 $related }}
+      {{ $latest := partialCached "latest-posts.html" . .Lang }}
+      {{ range first 3 (union (site.RegularPages.RelatedIndices . "tags") (where $latest "Title" "!=" .Title)) }}
       <div class="col-lg-4 col-md-4 col-sm-6">
         {{ .Render "article" }}
       </div>
